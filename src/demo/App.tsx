@@ -1,0 +1,987 @@
+import { useState } from "react";
+import { ToastProvider, useToast } from "../contexts/ToastContext";
+import { useDisclosure } from "../hooks";
+import {
+  Accordion,
+  Badge,
+  Button,
+  Card,
+  CardBody,
+  CardFooter,
+  CardHeader,
+  Checkbox,
+  Datepicker,
+  Drawer,
+  FileUpload,
+  Input,
+  Loader,
+  Modal,
+  Pagination,
+  Radio,
+  Select,
+  Switch,
+  Table,
+  Tabs,
+  Textarea,
+  Tooltip,
+} from "../index";
+
+// Component examples data structure
+const componentExamples: Record<
+  string,
+  {
+    title: string;
+    description: string;
+    examples: Array<{
+      title: string;
+      code: string;
+      component: React.ReactNode;
+    }>;
+  }
+> = {
+  button: {
+    title: "Button",
+    description: "Versatile button component with multiple variants and sizes",
+    examples: [
+      {
+        title: "Variants",
+        code: `<Button variant="primary">Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="danger">Danger</Button>`,
+        component: (
+          <div className="flex flex-wrap gap-3">
+            <Button variant="primary">Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="danger">Danger</Button>
+          </div>
+        ),
+      },
+      {
+        title: "Sizes & States",
+        code: `<Button size="sm">Small</Button>
+<Button size="md">Medium</Button>
+<Button size="lg">Large</Button>
+<Button isLoading>Loading</Button>
+<Button disabled>Disabled</Button>`,
+        component: (
+          <div className="flex flex-wrap gap-3 items-center">
+            <Button size="sm">Small</Button>
+            <Button size="md">Medium</Button>
+            <Button size="lg">Large</Button>
+            <Button isLoading>Loading</Button>
+            <Button disabled>Disabled</Button>
+          </div>
+        ),
+      },
+      {
+        title: "With Icons",
+        code: `<Button leftIcon={<span>→</span>}>
+  With Left Icon
+</Button>
+<Button rightIcon={<span>←</span>}>
+  With Right Icon
+</Button>`,
+        component: (
+          <div className="flex flex-wrap gap-3">
+            <Button leftIcon={<span>→</span>}>With Left Icon</Button>
+            <Button rightIcon={<span>←</span>}>With Right Icon</Button>
+          </div>
+        ),
+      },
+    ],
+  },
+  input: {
+    title: "Input",
+    description: "Text input with labels, errors, and addons",
+    examples: [
+      {
+        title: "Basic Input",
+        code: `<Input
+  label="Email"
+  placeholder="Enter your email"
+  type="email"
+/>
+<Input
+  label="Password"
+  placeholder="Enter password"
+  type="password"
+/>`,
+        component: (
+          <div className="space-y-4 max-w-md">
+            <Input label="Email" placeholder="Enter your email" type="email" />
+            <Input
+              label="Password"
+              placeholder="Enter password"
+              type="password"
+            />
+          </div>
+        ),
+      },
+      {
+        title: "With Error & Helper Text",
+        code: `<Input
+  label="Username"
+  error="Username is required"
+/>
+<Input
+  label="Website"
+  helperText="Enter your website URL"
+/>`,
+        component: (
+          <div className="space-y-4 max-w-md">
+            <Input label="Username" error="Username is required" size="md" />
+            <Input label="Website" helperText="Enter your website URL" />
+          </div>
+        ),
+      },
+    ],
+  },
+  select: {
+    title: "Select",
+    description: "Dropdown select with optional search functionality",
+    examples: [
+      {
+        title: "Basic Select",
+        code: `const options = [
+  { value: '1', label: 'Option 1' },
+  { value: '2', label: 'Option 2' },
+];
+
+<Select
+  label="Choose Option"
+  options={options}
+/>`,
+        component: <SelectExample1 />,
+      },
+      {
+        title: "Searchable",
+        code: `<Select
+  label="Search Countries"
+  options={countries}
+  searchable
+/>`,
+        component: <SelectExample2 />,
+      },
+    ],
+  },
+  checkbox: {
+    title: "Checkbox",
+    description: "Animated checkbox input",
+    examples: [
+      {
+        title: "Basic Checkbox",
+        code: `const [checked, setChecked] = useState(false);
+
+<Checkbox 
+  label="Accept terms" 
+  checked={checked} 
+  onChange={(e) => setChecked(e.target.checked)} 
+/>
+<Checkbox label="Subscribe" />
+<Checkbox label="Disabled" disabled />`,
+        component: <CheckboxExample />,
+      },
+    ],
+  },
+  radio: {
+    title: "Radio",
+    description: "Radio button input",
+    examples: [
+      {
+        title: "Radio Group",
+        code: `const [value, setValue] = useState('1');
+
+<Radio
+  label="Option 1"
+  name="group"
+  value="1"
+  checked={value === '1'}
+  onChange={(e) => setValue(e.target.value)}
+/>
+<Radio
+  label="Option 2"
+  name="group"
+  value="2"
+  checked={value === '2'}
+  onChange={(e) => setValue(e.target.value)}
+/>`,
+        component: <RadioExample />,
+      },
+    ],
+  },
+  textarea: {
+    title: "Textarea",
+    description: "Multi-line text input",
+    examples: [
+      {
+        title: "Basic Textarea",
+        code: `<Textarea
+  label="Message"
+  placeholder="Enter message"
+  rows={4}
+/>`,
+        component: (
+          <div className="max-w-md">
+            <Textarea
+              label="Message"
+              placeholder="Enter your message"
+              rows={4}
+            />
+          </div>
+        ),
+      },
+    ],
+  },
+  fileupload: {
+    title: "FileUpload",
+    description: "Drag-and-drop file upload",
+    examples: [
+      {
+        title: "File Upload",
+        code: `<FileUpload
+  label="Upload Document"
+  accept=".pdf,.doc"
+/>`,
+        component: (
+          <div className="max-w-md">
+            <FileUpload label="Upload Document" accept=".pdf,.doc" />
+          </div>
+        ),
+      },
+    ],
+  },
+  switch: {
+    title: "Switch",
+    description: "Toggle switch with smooth animation",
+    examples: [
+      {
+        title: "Basic Switch",
+        code: `const [checked, setChecked] = useState(false);
+
+<Switch 
+  label="Enable notifications" 
+  checked={checked} 
+  onChange={(e) => setChecked(e.target.checked)} 
+/>
+<Switch label="Dark mode" />`,
+        component: <SwitchExample />,
+      },
+    ],
+  },
+  modal: {
+    title: "Modal",
+    description: "Dialog modal with backdrop",
+    examples: [
+      {
+        title: "Basic Modal",
+        code: `const { isOpen, open, close } = useDisclosure();
+
+<Button onClick={open}>Open Modal</Button>
+
+<Modal isOpen={isOpen} onClose={close} title="Modal Title">
+  <p>Modal content</p>
+</Modal>`,
+        component: <ModalExample />,
+      },
+    ],
+  },
+  drawer: {
+    title: "Drawer",
+    description: "Slide-in panel from any direction",
+    examples: [
+      {
+        title: "Drawer Positions",
+        code: `<Drawer position="right">Right</Drawer>
+<Drawer position="left">Left</Drawer>`,
+        component: <DrawerExample />,
+      },
+    ],
+  },
+  tooltip: {
+    title: "Tooltip",
+    description: "Contextual information on hover",
+    examples: [
+      {
+        title: "Tooltip Positions",
+        code: `<Tooltip content="Tooltip text" position="top">
+  <Button>Hover me</Button>
+</Tooltip>`,
+        component: (
+          <div className="flex gap-4">
+            <Tooltip content="Top tooltip" position="top">
+              <Button variant="outline">Top</Button>
+            </Tooltip>
+            <Tooltip content="Bottom tooltip" position="bottom">
+              <Button variant="outline">Bottom</Button>
+            </Tooltip>
+            <Tooltip content="Left tooltip" position="left">
+              <Button variant="outline">Left</Button>
+            </Tooltip>
+            <Tooltip content="Right tooltip" position="right">
+              <Button variant="outline">Right</Button>
+            </Tooltip>
+          </div>
+        ),
+      },
+    ],
+  },
+  toast: {
+    title: "Toast",
+    description: "Notification messages",
+    examples: [
+      {
+        title: "Toast Variants",
+        code: `const { toast } = useToast();
+
+toast({
+  title: 'Success',
+  variant: 'success',
+});`,
+        component: <ToastExample />,
+      },
+    ],
+  },
+  card: {
+    title: "Card",
+    description: "Content container",
+    examples: [
+      {
+        title: "Basic Card",
+        code: `<Card>
+  <CardHeader>
+    <h3>Title</h3>
+  </CardHeader>
+  <CardBody>
+    <p>Content</p>
+  </CardBody>
+  <CardFooter>
+    <Button>Action</Button>
+  </CardFooter>
+</Card>`,
+        component: (
+          <div className="max-w-sm">
+            <Card>
+              <CardHeader>
+                <h3 className="text-lg font-bold">Card Title</h3>
+              </CardHeader>
+              <CardBody>
+                <p>Card content goes here</p>
+              </CardBody>
+              <CardFooter>
+                <Button size="sm">Action</Button>
+              </CardFooter>
+            </Card>
+          </div>
+        ),
+      },
+      {
+        title: "Card Variants",
+        code: `<Card variant="elevated">Elevated</Card>
+<Card variant="outlined">Outlined</Card>
+<Card variant="filled">Filled</Card>`,
+        component: (
+          <div className="grid grid-cols-3 gap-4">
+            <Card variant="elevated" padding="md">
+              <p className="text-sm">Elevated</p>
+            </Card>
+            <Card variant="outlined" padding="md">
+              <p className="text-sm">Outlined</p>
+            </Card>
+            <Card variant="filled" padding="md">
+              <p className="text-sm">Filled</p>
+            </Card>
+          </div>
+        ),
+      },
+    ],
+  },
+  badge: {
+    title: "Badge",
+    description: "Status and category indicators",
+    examples: [
+      {
+        title: "Badge Variants",
+        code: `<Badge>Default</Badge>
+<Badge variant="primary">Primary</Badge>
+<Badge variant="success">Success</Badge>
+<Badge variant="warning">Warning</Badge>
+<Badge variant="error">Error</Badge>`,
+        component: (
+          <div className="flex flex-wrap gap-2">
+            <Badge>Default</Badge>
+            <Badge variant="primary">Primary</Badge>
+            <Badge variant="success">Success</Badge>
+            <Badge variant="warning">Warning</Badge>
+            <Badge variant="error">Error</Badge>
+            <Badge variant="info">Info</Badge>
+          </div>
+        ),
+      },
+      {
+        title: "Badge Sizes",
+        code: `<Badge size="sm">Small</Badge>
+<Badge size="md">Medium</Badge>
+<Badge size="lg">Large</Badge>`,
+        component: (
+          <div className="flex gap-2 items-center">
+            <Badge size="sm">Small</Badge>
+            <Badge size="md">Medium</Badge>
+            <Badge size="lg">Large</Badge>
+          </div>
+        ),
+      },
+    ],
+  },
+  table: {
+    title: "Table",
+    description: "Responsive data table",
+    examples: [
+      {
+        title: "Basic Table",
+        code: `const data = [
+  { id: 1, name: 'John', email: 'john@example.com' },
+];
+
+const columns = [
+  { key: 'id', header: 'ID' },
+  { key: 'name', header: 'Name' },
+  { key: 'email', header: 'Email' },
+];
+
+<Table data={data} columns={columns} striped hoverable />`,
+        component: <TableExample />,
+      },
+    ],
+  },
+  pagination: {
+    title: "Pagination",
+    description: "Page navigation",
+    examples: [
+      {
+        title: "Basic Pagination",
+        code: `const [page, setPage] = useState(1);
+
+<Pagination
+  currentPage={page}
+  totalPages={10}
+  onPageChange={setPage}
+/>`,
+        component: <PaginationExample />,
+      },
+    ],
+  },
+  accordion: {
+    title: "Accordion",
+    description: "Collapsible content sections",
+    examples: [
+      {
+        title: "Basic Accordion",
+        code: `const items = [
+  { id: '1', title: 'Section 1', content: 'Content 1' },
+  { id: '2', title: 'Section 2', content: 'Content 2' },
+];
+
+<Accordion items={items} />`,
+        component: <AccordionExample />,
+      },
+    ],
+  },
+  tabs: {
+    title: "Tabs",
+    description: "Tabbed interface",
+    examples: [
+      {
+        title: "Tab Variants",
+        code: `const tabs = [
+  { id: '1', label: 'Tab 1', content: <div>Content 1</div> },
+  { id: '2', label: 'Tab 2', content: <div>Content 2</div> },
+];
+
+<Tabs tabs={tabs} variant="line" />`,
+        component: <TabsExample />,
+      },
+    ],
+  },
+  loader: {
+    title: "Loader",
+    description: "Loading indicators",
+    examples: [
+      {
+        title: "Loader Variants",
+        code: `<Loader variant="spinner" size="lg" />
+<Loader variant="dots" size="lg" />
+<Loader variant="pulse" size="lg" />
+<Loader variant="bars" size="lg" />`,
+        component: (
+          <div className="flex gap-8 items-center">
+            <Loader variant="spinner" size="lg" />
+            <Loader variant="dots" size="lg" />
+            <Loader variant="pulse" size="lg" />
+            <Loader variant="bars" size="lg" />
+          </div>
+        ),
+      },
+    ],
+  },
+  datepicker: {
+    title: "Datepicker",
+    description: "Calendar date picker",
+    examples: [
+      {
+        title: "Basic Datepicker",
+        code: `const [date, setDate] = useState<Date>();
+
+<Datepicker
+  label="Select Date"
+  selected={date}
+  onSelect={setDate}
+/>`,
+        component: <DatepickerExample />,
+      },
+    ],
+  },
+};
+
+// Helper components for examples
+function SelectExample1() {
+  const [value, setValue] = useState("");
+  const options = [
+    { value: "1", label: "Option 1" },
+    { value: "2", label: "Option 2" },
+    { value: "3", label: "Option 3" },
+  ];
+  return (
+    <div className="max-w-md">
+      <Select
+        label="Choose Option"
+        options={options}
+        value={value}
+        onChange={setValue}
+      />
+    </div>
+  );
+}
+
+function SelectExample2() {
+  const [value, setValue] = useState("");
+  const countries = [
+    { value: "us", label: "United States" },
+    { value: "uk", label: "United Kingdom" },
+    { value: "ca", label: "Canada" },
+    { value: "au", label: "Australia" },
+  ];
+  return (
+    <div className="max-w-md">
+      <Select
+        label="Search Countries"
+        options={countries}
+        searchable
+        value={value}
+        onChange={setValue}
+      />
+    </div>
+  );
+}
+
+function CheckboxExample() {
+  const [checked1, setChecked1] = useState(false);
+  const [checked2, setChecked2] = useState(false);
+  return (
+    <div className="space-y-3">
+      <Checkbox
+        label="Accept terms"
+        checked={checked1}
+        onChange={(e) => setChecked1(e.target.checked)}
+      />
+      <Checkbox
+        label="Subscribe"
+        checked={checked2}
+        onChange={(e) => setChecked2(e.target.checked)}
+      />
+      <Checkbox label="Disabled" disabled />
+    </div>
+  );
+}
+
+function RadioExample() {
+  const [value, setValue] = useState("1");
+  return (
+    <div className="space-y-3 space-x-4">
+      <Radio
+        label="Option 1"
+        name="ex"
+        value="1"
+        checked={value === "1"}
+        onChange={(e) => setValue(e.target.value)}
+      />
+      <Radio
+        label="Option 2"
+        name="ex"
+        value="2"
+        checked={value === "2"}
+        onChange={(e) => setValue(e.target.value)}
+      />
+    </div>
+  );
+}
+
+function SwitchExample() {
+  const [switch1, setSwitch1] = useState(false);
+  const [switch2, setSwitch2] = useState(false);
+  return (
+    <div className="space-y-3">
+      <Switch
+        label="Enable notifications"
+        checked={switch1}
+        onChange={(e) => setSwitch1(e.target.checked)}
+      />
+      <Switch
+        label="Dark mode"
+        checked={switch2}
+        onChange={(e) => setSwitch2(e.target.checked)}
+      />
+    </div>
+  );
+}
+
+function ModalExample() {
+  const { isOpen, open, close } = useDisclosure();
+  return (
+    <>
+      <Button onClick={open}>Open Modal</Button>
+      <Modal isOpen={isOpen} onClose={close} title="Example Modal">
+        <p className="mb-4">Modal content here</p>
+        <Button onClick={close}>Close</Button>
+      </Modal>
+    </>
+  );
+}
+
+function DrawerExample() {
+  const right = useDisclosure();
+  const left = useDisclosure();
+  return (
+    <div className="flex gap-3">
+      <Button size="sm" onClick={right.open}>
+        Right
+      </Button>
+      <Button size="sm" onClick={left.open}>
+        Left
+      </Button>
+      <Drawer
+        isOpen={right.isOpen}
+        onClose={right.close}
+        position="right"
+        title="Right Drawer"
+      >
+        <p>Drawer from right</p>
+      </Drawer>
+      <Drawer
+        isOpen={left.isOpen}
+        onClose={left.close}
+        position="left"
+        title="Left Drawer"
+      >
+        <p>Drawer from left</p>
+      </Drawer>
+    </div>
+  );
+}
+
+function ToastExample() {
+  const { toast } = useToast();
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button
+        size="sm"
+        onClick={() => toast({ title: "Success!", variant: "success" })}
+      >
+        Success
+      </Button>
+      <Button
+        size="sm"
+        onClick={() => toast({ title: "Error!", variant: "error" })}
+      >
+        Error
+      </Button>
+      <Button
+        size="sm"
+        onClick={() => toast({ title: "Warning!", variant: "warning" })}
+      >
+        Warning
+      </Button>
+      <Button
+        size="sm"
+        onClick={() => toast({ title: "Info", variant: "info" })}
+      >
+        Info
+      </Button>
+    </div>
+  );
+}
+
+function TableExample() {
+  const data = [
+    { id: 1, name: "John Doe", email: "john@example.com", status: "Active" },
+    {
+      id: 2,
+      name: "Jane Smith",
+      email: "jane@example.com",
+      status: "Inactive",
+    },
+  ];
+  const columns = [
+    { key: "id", header: "ID", width: "60px" },
+    { key: "name", header: "Name" },
+    { key: "email", header: "Email" },
+    {
+      key: "status",
+      header: "Status",
+      render: (item: any) => (
+        <Badge variant={item.status === "Active" ? "success" : "default"}>
+          {item.status}
+        </Badge>
+      ),
+    },
+  ];
+  return <Table data={data} columns={columns} striped hoverable />;
+}
+
+function PaginationExample() {
+  const [page, setPage] = useState(1);
+  return (
+    <Pagination currentPage={page} totalPages={10} onPageChange={setPage} />
+  );
+}
+
+function AccordionExample() {
+  const items = [
+    {
+      id: "1",
+      title: "What is TUI?",
+      content: "A modern React component library",
+    },
+    { id: "2", title: "How to install?", content: "npm install @bsa/tui" },
+    {
+      id: "3",
+      title: "Is it customizable?",
+      content: "Yes, fully customizable!",
+    },
+  ];
+  return <Accordion items={items} />;
+}
+
+function TabsExample() {
+  const tabs = [
+    {
+      id: "1",
+      label: "Overview",
+      content: <div className="p-4">Overview content</div>,
+    },
+    {
+      id: "2",
+      label: "Details",
+      content: <div className="p-4">Details content</div>,
+    },
+    {
+      id: "3",
+      label: "Settings",
+      content: <div className="p-4">Settings content</div>,
+    },
+  ];
+  return <Tabs tabs={tabs} variant="line" />;
+}
+
+function DatepickerExample() {
+  const [date, setDate] = useState<Date>();
+  return (
+    <div className="max-w-md">
+      <Datepicker label="Select Date" selected={date} onSelect={setDate} />
+    </div>
+  );
+}
+
+function DemoContent() {
+  const [activeComponent, setActiveComponent] = useState("button");
+  const [activeTab, setActiveTab] = useState<{ [key: string]: number }>({});
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
+
+  const componentCategories = {
+    "Form Components": [
+      "button",
+      "input",
+      "select",
+      "checkbox",
+      "radio",
+      "textarea",
+      "fileupload",
+      "switch",
+    ],
+    "Overlay Components": ["modal", "drawer", "tooltip", "toast"],
+    "Data Display": [
+      "card",
+      "badge",
+      "table",
+      "pagination",
+      "accordion",
+      "tabs",
+    ],
+    Utility: ["loader", "datepicker"],
+  };
+
+  const copyCode = (code: string) => {
+    navigator.clipboard.writeText(code);
+    setCopiedCode(code);
+    setTimeout(() => setCopiedCode(null), 2000);
+  };
+
+  const activeComponentData = componentExamples[activeComponent];
+
+  return (
+    <div className="flex h-screen bg-gray-50">
+      {/* Sidebar */}
+      <div className="w-64 bg-white border-r border-gray-200 overflow-y-auto flex-shrink-0">
+        <div className="p-6 border-b border-gray-200">
+          <h1 className="text-2xl font-bold text-gray-900">TUI</h1>
+          <p className="text-sm text-gray-600 mt-1">Component Library</p>
+        </div>
+
+        <nav className="p-4">
+          {Object.entries(componentCategories).map(([category, components]) => (
+            <div key={category} className="mb-6">
+              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-3">
+                {category}
+              </h3>
+              <div className="space-y-1">
+                {components.map((comp) => (
+                  <button
+                    key={comp}
+                    onClick={() => {
+                      setActiveComponent(comp);
+                      setActiveTab({});
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
+                      activeComponent === comp
+                        ? "bg-primary-50 text-primary-700 font-medium"
+                        : "text-gray-700 hover:bg-gray-100"
+                    }`}
+                  >
+                    {componentExamples[comp].title}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </nav>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 overflow-y-auto">
+        <div className="max-w-5xl mx-auto p-8">
+          {/* Header */}
+          <div className="mb-8">
+            <h2 className="text-4xl font-bold text-gray-900 mb-2">
+              {activeComponentData.title}
+            </h2>
+            <p className="text-lg text-gray-600">
+              {activeComponentData.description}
+            </p>
+          </div>
+
+          {/* Examples */}
+          <div className="space-y-8">
+            {activeComponentData.examples.map((example, index) => {
+              const currentTab = activeTab[`${activeComponent}-${index}`] || 0;
+
+              return (
+                <Card key={index}>
+                  <CardHeader>
+                    <h3 className="text-xl font-semibold text-gray-900">
+                      {example.title}
+                    </h3>
+                  </CardHeader>
+                  <CardBody>
+                    {/* Tabs */}
+                    <div className="flex border-b border-gray-200 mb-4">
+                      <button
+                        onClick={() =>
+                          setActiveTab({
+                            ...activeTab,
+                            [`${activeComponent}-${index}`]: 0,
+                          })
+                        }
+                        className={`px-4 py-2 font-medium text-sm transition-colors relative ${
+                          currentTab === 0
+                            ? "text-primary-600"
+                            : "text-gray-600 hover:text-gray-900"
+                        }`}
+                      >
+                        Preview
+                        {currentTab === 0 && (
+                          <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-600" />
+                        )}
+                      </button>
+                      <button
+                        onClick={() =>
+                          setActiveTab({
+                            ...activeTab,
+                            [`${activeComponent}-${index}`]: 1,
+                          })
+                        }
+                        className={`px-4 py-2 font-medium text-sm transition-colors relative ${
+                          currentTab === 1
+                            ? "text-primary-600"
+                            : "text-gray-600 hover:text-gray-900"
+                        }`}
+                      >
+                        Code
+                        {currentTab === 1 && (
+                          <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-600" />
+                        )}
+                      </button>
+                    </div>
+
+                    {/* Tab Content */}
+                    <div className="min-h-[200px]">
+                      {currentTab === 0 ? (
+                        <div className="p-6 bg-gray-50 rounded-lg border border-gray-200">
+                          {example.component}
+                        </div>
+                      ) : (
+                        <div className="relative">
+                          <button
+                            onClick={() => copyCode(example.code)}
+                            className="absolute top-2 right-2 px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white text-xs rounded transition-colors z-10"
+                          >
+                            {copiedCode === example.code ? "✓ Copied!" : "Copy"}
+                          </button>
+                          <pre className="p-4 bg-gray-900 text-gray-100 rounded-lg overflow-x-auto text-sm">
+                            <code>{example.code}</code>
+                          </pre>
+                        </div>
+                      )}
+                    </div>
+                  </CardBody>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <ToastProvider>
+      <DemoContent />
+    </ToastProvider>
+  );
+}
+
+export default App;

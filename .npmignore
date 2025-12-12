@@ -1,0 +1,36 @@
+# Source files
+src/
+!src/index.ts
+
+# Config files
+*.config.js
+*.config.ts
+tsconfig.json
+tsconfig.node.json
+.eslintrc.cjs
+
+# Documentation (keep README.md)
+DOCUMENTATION.md
+
+# Demo
+index.html
+src/demo/
+
+# Development
+node_modules/
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# Testing
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+
+# Misc
+*.log
+.DS_Store
