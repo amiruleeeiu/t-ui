@@ -12,7 +12,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     | "danger"
     | "link"
     | "destructive";
-  size?: "sm" | "md" | "lg" | "icon";
+  size?: "sm" | "md" | "lg" | "xl" | "icon";
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
@@ -44,11 +44,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        "bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-500 active:bg-blue-800 shadow-sm",
+        "bg-primary font-poppins text-white hover:bg-primary-hover focus-visible:ring-primary active:bg-blue-800 shadow-sm",
       secondary:
-        "bg-slate-600 text-white hover:bg-slate-700 focus-visible:ring-slate-500 active:bg-slate-800 shadow-sm",
+        "bg-secondary text-white hover:bg-secondary-hover focus-visible:ring-slate-500 active:bg-slate-800 shadow-sm",
       outline:
-        "border-2 border-blue-600 text-blue-600 bg-transparent hover:bg-blue-50 focus-visible:ring-blue-500 active:bg-blue-100",
+        "border-2 border-primary text-primary bg-transparent hover:bg-blue-50 focus-visible:ring-blue-500 active:bg-blue-100",
       ghost:
         "text-gray-700 bg-transparent hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-gray-500 active:bg-gray-200",
       danger:
@@ -62,6 +62,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       sm: "h-9 px-3 text-sm gap-1.5",
       md: "h-10 px-4 text-sm gap-2",
       lg: "h-11 px-6 text-lg gap-2.5",
+      xl: "h-15 px-8 text-xl gap-2.5",
       icon: "h-10 w-10",
     };
 
@@ -70,8 +71,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <motion.button
         ref={ref}
-        whileTap={{ scale: isDisabled ? 1 : 0.97 }}
-        whileHover={{ scale: isDisabled ? 1 : 1.02 }}
+        // whileTap={{ scale: isDisabled ? 1 : 0.98 }}
+        // whileHover={{ scale: isDisabled ? 1 : 1.01 }}
         className={cn(
           baseStyles,
           variants[variant],

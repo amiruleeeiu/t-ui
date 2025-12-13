@@ -1,8 +1,10 @@
+import CloseIcon from "@/assets/CloseIcon";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { ReactNode } from "react";
 import { useBodyScrollLock } from "../../hooks";
 import { useEscapeKey } from "../../hooks/useEscapeKey";
 import { cn } from "../../utils/cn";
+import { IconButton } from "../IconButton/IconButton";
 
 export interface DrawerProps {
   isOpen: boolean;
@@ -84,24 +86,9 @@ export const Drawer: React.FC<DrawerProps> = ({
                   </h3>
                 )}
                 {showCloseButton && (
-                  <button
-                    onClick={onClose}
-                    className="text-gray-400 hover:text-gray-600 transition-colors"
-                  >
-                    <svg
-                      className="w-6 h-6"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M6 18L18 6M6 6l12 12"
-                      />
-                    </svg>
-                  </button>
+                  <IconButton onClick={onClose}>
+                    <CloseIcon />
+                  </IconButton>
                 )}
               </div>
             )}

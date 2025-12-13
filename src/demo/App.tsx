@@ -72,6 +72,7 @@ const componentExamples: Record<
             <Button size="sm">Small</Button>
             <Button size="md">Medium</Button>
             <Button size="lg">Large</Button>
+            <Button size="xl">Extra Large</Button>
             <Button isLoading>Loading</Button>
             <Button disabled>Disabled</Button>
           </div>
@@ -653,9 +654,36 @@ function ModalExample() {
   return (
     <>
       <Button onClick={open}>Open Modal</Button>
-      <Modal isOpen={isOpen} onClose={close} title="Example Modal">
-        <p className="mb-4">Modal content here</p>
-        <Button onClick={close}>Close</Button>
+      <Modal
+        isOpen={isOpen}
+        onClose={close}
+        size="lg"
+        closeOnOverlayClick={false}
+        placement="top"
+      >
+        <Modal.Header>
+          <div>
+            <Modal.Title>Delete Account</Modal.Title>
+          </div>
+        </Modal.Header>
+
+        <Modal.Body>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit,
+            praesentium corporis delectus velit, molestias error id, similique
+            voluptatum architecto nobis rem unde iste ullam repellendus deserunt
+            modi tempore quisquam aperiam aut? Odit sit alias, voluptate, illo
+            maiores quisquam saepe deserunt dolore magni veniam dolorem id ut
+            aliquam hic blanditiis temporibus in nemo sapiente? Nam alias,
+          </p>
+        </Modal.Body>
+
+        <Modal.Footer>
+          <Button variant="destructive" onClick={close}>
+            Cancel
+          </Button>
+          <Button>Submit</Button>
+        </Modal.Footer>
       </Modal>
     </>
   );

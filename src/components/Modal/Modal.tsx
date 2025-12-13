@@ -1,26 +1,108 @@
+import CloseIcon from "@/assets/CloseIcon";
 import { AnimatePresence, motion } from "framer-motion";
-import React, { ReactNode } from "react";
+import React, { ReactNode, useRef } from "react";
 import { useBodyScrollLock } from "../../hooks";
 import { useEscapeKey } from "../../hooks/useEscapeKey";
 import { cn } from "../../utils/cn";
+import { IconButton } from "../IconButton/IconButton";
 
 export interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
-  title?: string;
   children: ReactNode;
   size?: "sm" | "md" | "lg" | "xl" | "full";
+  placement?: "center" | "top" | "bottom" | "left" | "right";
   closeOnOverlayClick?: boolean;
   showCloseButton?: boolean;
   className?: string;
 }
 
-export const Modal: React.FC<ModalProps> = ({
+export interface ModalHeaderProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export interface ModalBodyProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export interface ModalFooterProps {
+  children: ReactNode;
+  className?: string;
+}
+
+const ModalHeader: React.FC<ModalHeaderProps> = ({ children, className }) => {
+  return (
+    <div
+      className={cn(
+        "flex items-center justify-between px-6 py-4 border-b border-gray-200 flex-shrink-0",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+};
+
+const ModalBody: React.FC<ModalBodyProps> = ({ children, className }) => {
+  return (
+    <div className={cn("px-6 py-4 overflow-y-auto flex-1", className)}>
+      {children}
+    </div>
+  );
+};
+
+const ModalFooter: React.FC<ModalFooterProps> = ({ children, className }) => {
+  return (
+    <div
+      className={cn(
+        "flex items-center justify-end gap-3 px-6 py-3 border-t border-gray-200 shrink-0",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+};
+
+const ModalTitle: React.FC<{ children: ReactNode; className?: string }> = ({
+  children,
+  className,
+}) => {
+  return (
+    <h2
+      className={cn(
+        "text-xl font-semibold text-gray-900 tracking-tight",
+        className
+      )}
+    >
+      {children}
+    </h2>
+  );
+};
+
+const ModalDescription: React.FC<{
+  children: ReactNode;
+  className?: string;
+}> = ({ children, className }) => {
+  return (
+    <p className={cn("text-sm text-gray-600 mt-1", className)}>{children}</p>
+  );
+};
+
+export const Modal: React.FC<ModalProps> & {
+  Header: typeof ModalHeader;
+  Body: typeof ModalBody;
+  Footer: typeof ModalFooter;
+  Title: typeof ModalTitle;
+  Description: typeof ModalDescription;
+} = ({
   isOpen,
   onClose,
-  title,
   children,
   size = "md",
+  placement = "center",
   closeOnOverlayClick = true,
   showCloseButton = true,
   className,
@@ -28,67 +110,88 @@ export const Modal: React.FC<ModalProps> = ({
   useBodyScrollLock(isOpen);
   useEscapeKey(onClose);
 
+  const modalRef = useRef<HTMLDivElement>(null);
+
   const sizes = {
-    sm: "max-w-md",
+    sm: "max-w-sm",
     md: "max-w-lg",
     lg: "max-w-2xl",
     xl: "max-w-4xl",
-    full: "max-w-full mx-4",
+    full: "max-w-[calc(100vw-2rem)] max-h-[calc(100vh-2rem)]",
+  };
+
+  const placements = {
+    center: "items-center justify-center",
+    top: "items-start justify-center pt-20",
+    bottom: "items-end justify-center pb-8"
+  };
+
+  const animations = {
+    center: {
+      initial: { opacity: 0, scale: 0.95, y: 20 },
+      animate: { opacity: 1, scale: 1, y: 0 },
+      exit: { opacity: 0, scale: 0.95, y: 20 },
+    },
+    top: {
+      initial: { opacity: 0, y: -100 },
+      animate: { opacity: 1, y: 0 },
+      exit: { opacity: 0, y: -100 },
+    },
+    bottom: {
+      initial: { opacity: 0, y: 100 },
+      animate: { opacity: 1, y: 0 },
+      exit: { opacity: 0, y: 100 },
+    }
   };
 
   return (
-    <AnimatePresence>
+    <AnimatePresence mode="wait">
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div
+          className={cn("fixed inset-0 z-50 flex p-4", placements[placement])}
+        >
+          {/* Overlay */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-black/50"
+            transition={{ duration: 0.15, ease: "easeInOut" }}
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            aria-hidden="true"
             onClick={closeOnOverlayClick ? onClose : undefined}
           />
+
+          {/* Modal */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.2 }}
+            ref={modalRef}
+            initial={animations[placement].initial}
+            animate={animations[placement].animate}
+            exit={animations[placement].exit}
+            transition={{ duration: 0.2, ease: "easeOut" }}
             className={cn(
-              "relative bg-white rounded-lg shadow-xl w-full",
+              "relative bg-white rounded-sm shadow-2xl w-full max-h-[90vh] flex flex-col",
+              "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
               sizes[size],
               className
             )}
+            role="dialog"
+            aria-modal="true"
+            tabIndex={-1}
           >
-            {(title || showCloseButton) && (
-              <div className="flex items-center justify-between px-6 py-4 border-b">
-                {title && (
-                  <h3 className="text-lg font-semibold text-gray-900">
-                    {title}
-                  </h3>
-                )}
-                {showCloseButton && (
-                  <button
-                    onClick={onClose}
-                    className="text-gray-400 hover:text-gray-600 transition-colors"
-                  >
-                    <svg
-                      className="w-6 h-6"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M6 18L18 6M6 6l12 12"
-                      />
-                    </svg>
-                  </button>
-                )}
+            {/* Close Button */}
+            {showCloseButton && (
+              <div className="absolute top-4 right-4 z-10">
+                <IconButton
+                  onClick={onClose}
+                  aria-label="Close modal"
+                  className="hover:bg-gray-100 transition-colors"
+                >
+                  <CloseIcon />
+                </IconButton>
               </div>
             )}
-            <div className="px-6 py-4">{children}</div>
+
+            {children}
           </motion.div>
         </div>
       )}
@@ -96,4 +199,14 @@ export const Modal: React.FC<ModalProps> = ({
   );
 };
 
+Modal.Header = ModalHeader;
+Modal.Body = ModalBody;
+Modal.Footer = ModalFooter;
+Modal.Title = ModalTitle;
+Modal.Description = ModalDescription;
 Modal.displayName = "Modal";
+ModalHeader.displayName = "Modal.Header";
+ModalBody.displayName = "Modal.Body";
+ModalFooter.displayName = "Modal.Footer";
+ModalTitle.displayName = "Modal.Title";
+ModalDescription.displayName = "Modal.Description";
