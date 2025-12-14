@@ -51,7 +51,7 @@ export const Toast: React.FC<ToastProps> = ({
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={2}
-          d="M6 18L18 6M6 6l12 12"
+          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
         />
       </svg>
     ),
@@ -94,15 +94,15 @@ export const Toast: React.FC<ToastProps> = ({
       exit={{ opacity: 0, x: 100 }}
       transition={{ duration: 0.2 }}
       className={cn(
-        "flex items-start gap-3 p-4 rounded-lg shadow-lg min-w-[300px] max-w-md",
+        "flex items-start gap-3 p-4 rounded-sm shadow-lg min-w-75 max-w-md",
         variants[variant]
       )}
     >
       {icons[variant] && (
-        <div className="flex-shrink-0 mt-0.5">{icons[variant]}</div>
+        <div className="shrink-0 mt-0.5">{icons[variant]}</div>
       )}
       <div className="flex-1 min-w-0">
-        {title && <p className="font-semibold text-sm">{title}</p>}
+        {title && <p className="font-semibold text-base">{title}</p>}
         {description && (
           <p className="mt-1 text-sm opacity-90">{description}</p>
         )}
@@ -110,7 +110,7 @@ export const Toast: React.FC<ToastProps> = ({
       {onClose && (
         <button
           onClick={onClose}
-          className="flex-shrink-0 hover:opacity-75 transition-opacity"
+          className="shrink-0 hover:opacity-75 transition-opacity"
         >
           <svg
             className="w-4 h-4"

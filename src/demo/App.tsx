@@ -1,3 +1,4 @@
+import { Text } from "@/components/Text";
 import { useState } from "react";
 import { ToastProvider, useToast } from "../contexts/ToastContext";
 import { useDisclosure } from "../hooks";
@@ -147,25 +148,56 @@ const componentExamples: Record<
     examples: [
       {
         title: "Basic Select",
-        code: `const options = [
+        code: `const [value, setValue] = useState("");
+const options = [
   { value: '1', label: 'Option 1' },
   { value: '2', label: 'Option 2' },
+  { value: '3', label: 'Option 3' },
 ];
 
 <Select
   label="Choose Option"
   options={options}
+  value={value}
+  onChange={(val) => setValue(val as string)}
 />`,
         component: <SelectExample1 />,
       },
       {
         title: "Searchable",
-        code: `<Select
+        code: `const [value, setValue] = useState("");
+const countries = [
+  { value: 'us', label: 'United States' },
+  { value: 'uk', label: 'United Kingdom' },
+];
+
+<Select
   label="Search Countries"
   options={countries}
   searchable
+  value={value}
+  onChange={(val) => setValue(val as string)}
 />`,
         component: <SelectExample2 />,
+      },
+      {
+        title: "Multi-Select",
+        code: `const [values, setValues] = useState<string[]>([]);
+const skills = [
+  { value: 'react', label: 'React' },
+  { value: 'vue', label: 'Vue' },
+  { value: 'angular', label: 'Angular' },
+];
+
+<Select
+  label="Select Skills"
+  options={skills}
+  value={values}
+  onChange={(val) => setValues(val as string[])}
+  isMulti
+  placeholder="Select multiple skills"
+/>`,
+        component: <SelectExample3 />,
       },
     ],
   },
@@ -561,7 +593,7 @@ function SelectExample1() {
         label="Choose Option"
         options={options}
         value={value}
-        onChange={setValue}
+        onChange={(val) => setValue(val as string)}
       />
     </div>
   );
@@ -582,7 +614,30 @@ function SelectExample2() {
         options={countries}
         searchable
         value={value}
-        onChange={setValue}
+        onChange={(val) => setValue(val as string)}
+      />
+    </div>
+  );
+}
+
+function SelectExample3() {
+  const [values, setValues] = useState<string[]>([]);
+  const skills = [
+    { value: "react", label: "React" },
+    { value: "vue", label: "Vue" },
+    { value: "angular", label: "Angular" },
+    { value: "svelte", label: "Svelte" },
+    { value: "node", label: "Node.js" },
+  ];
+  return (
+    <div className="max-w-md">
+      <Select
+        label="Select Skills"
+        options={skills}
+        value={values}
+        onChange={(val) => setValues(val as string[])}
+        isMulti
+        placeholder="Select multiple skills"
       />
     </div>
   );
@@ -659,7 +714,6 @@ function ModalExample() {
         onClose={close}
         size="lg"
         closeOnOverlayClick={false}
-        placement="top"
       >
         <Modal.Header>
           <div>
@@ -668,14 +722,14 @@ function ModalExample() {
         </Modal.Header>
 
         <Modal.Body>
-          <p>
+          <Text>
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit,
             praesentium corporis delectus velit, molestias error id, similique
             voluptatum architecto nobis rem unde iste ullam repellendus deserunt
             modi tempore quisquam aperiam aut? Odit sit alias, voluptate, illo
             maiores quisquam saepe deserunt dolore magni veniam dolorem id ut
             aliquam hic blanditiis temporibus in nemo sapiente? Nam alias,
-          </p>
+          </Text>
         </Modal.Body>
 
         <Modal.Footer>
@@ -726,7 +780,12 @@ function ToastExample() {
     <div className="flex flex-wrap gap-2">
       <Button
         size="sm"
-        onClick={() => toast({ title: "Success!", variant: "success" })}
+        onClick={() =>
+          toast({
+            title: "Promise Resolved !",
+            variant: "success",
+          })
+        }
       >
         Success
       </Button>

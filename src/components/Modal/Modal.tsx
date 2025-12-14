@@ -4,6 +4,7 @@ import React, { ReactNode, useRef } from "react";
 import { useBodyScrollLock } from "../../hooks";
 import { useEscapeKey } from "../../hooks/useEscapeKey";
 import { cn } from "../../utils/cn";
+import { Heading } from "../Heading";
 import { IconButton } from "../IconButton/IconButton";
 
 export interface ModalProps {
@@ -36,7 +37,7 @@ const ModalHeader: React.FC<ModalHeaderProps> = ({ children, className }) => {
   return (
     <div
       className={cn(
-        "flex items-center justify-between px-6 py-4 border-b border-gray-200 flex-shrink-0",
+        "flex items-center justify-between px-6 py-4 border-b border-gray-200 text-lg  font-[600] shrink-0",
         className
       )}
     >
@@ -47,7 +48,7 @@ const ModalHeader: React.FC<ModalHeaderProps> = ({ children, className }) => {
 
 const ModalBody: React.FC<ModalBodyProps> = ({ children, className }) => {
   return (
-    <div className={cn("px-6 py-4 overflow-y-auto flex-1", className)}>
+    <div className={cn("px-6 py-4 overflow-y-auto flex-1 text-lg", className)}>
       {children}
     </div>
   );
@@ -71,14 +72,9 @@ const ModalTitle: React.FC<{ children: ReactNode; className?: string }> = ({
   className,
 }) => {
   return (
-    <h2
-      className={cn(
-        "text-xl font-semibold text-gray-900 tracking-tight",
-        className
-      )}
-    >
+    <Heading size="xl" className={cn(" text-gray-800 tracking-tight", className)}>
       {children}
-    </h2>
+    </Heading>
   );
 };
 
@@ -123,7 +119,7 @@ export const Modal: React.FC<ModalProps> & {
   const placements = {
     center: "items-center justify-center",
     top: "items-start justify-center pt-20",
-    bottom: "items-end justify-center pb-8"
+    bottom: "items-end justify-center pb-8",
   };
 
   const animations = {
@@ -141,7 +137,7 @@ export const Modal: React.FC<ModalProps> & {
       initial: { opacity: 0, y: 100 },
       animate: { opacity: 1, y: 0 },
       exit: { opacity: 0, y: 100 },
-    }
+    },
   };
 
   return (

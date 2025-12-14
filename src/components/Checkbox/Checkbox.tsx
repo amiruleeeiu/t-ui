@@ -25,7 +25,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             />
             <motion.div
               className={cn(
-                "w-5 h-5 border rounded flex items-center justify-center",
+                "w-4 h-4 border rounded flex items-center justify-center",
                 "peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400/50 peer-focus-visible:ring-offset-2",
                 "peer-disabled:opacity-50 peer-disabled:cursor-not-allowed",
                 "hover:border-blue-400",

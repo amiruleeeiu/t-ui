@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 /* Custom Datepicker Styles */
@@ -89,6 +90,9 @@ body {
 }
 
 @theme {
+  /* Font */
+   /* --font-sans: ui-sans-serif, system-ui, sans-serif; */
+
   /* Colors */
   --color-primary: oklch(54.6% 0.245 262.881);
   --color-primary-hover: oklch(48.8% 0.243 264.376);
@@ -120,7 +124,6 @@ body {
   --font-regular: 400;
   --font-medium: 500;
   --font-semibold: 600;
-
 
   /* Radius & shadow */
   --radius-sm: 0.25rem;
