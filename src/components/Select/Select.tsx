@@ -1,3 +1,5 @@
+import CloseIcon from "@/assets/CloseIcon";
+import DownArrow from "@/assets/DownArrow";
 import { AnimatePresence, motion } from "framer-motion";
 import { SelectHTMLAttributes, forwardRef, useState } from "react";
 import { useClickOutside } from "../../hooks/useClickOutside";
@@ -91,13 +93,13 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
             type="button"
             onClick={() => !disabled && setIsOpen(!isOpen)}
             className={cn(
-              "w-full px-2.5 py-1.5 text-left border rounded-sm transition-all duration-200",
+              "w-full py-1.5 px-2.5 text-left border rounded-sm transition-all duration-200",
               "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent",
               "disabled:bg-gray-100 disabled:cursor-not-allowed",
               error
                 ? "border-red-500 focus:ring-red-500"
                 : "border-gray-300 hover:border-gray-400",
-              isMulti && selectedOptions.length > 0 && "py-1 px-1.5",
+              // (isMulti && selectedOptions.length > 0) ? "px-1.5": "px-2.5",
               className
             )}
             disabled={disabled}
@@ -114,52 +116,44 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
                       <button
                         type="button"
                         onClick={(e) => handleRemove(opt.value, e)}
-                        className="hover:text-blue-900"
+                        className="hover:text-blue-900 p-.5 hover:bg-blue-200 rounded-full flex items-center"
                       >
-                        <svg
-                          className="w-3 h-3"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M6 18L18 6M6 6l12 12"
-                          />
-                        </svg>
+                        <CloseIcon size="xs" />
                       </button>
                     </span>
                   ))
                 ) : (
-                  <span className="text-gray-400">{placeholder}</span>
+                  <span className="text-gray-400 text-sm">{placeholder}</span>
                 )}
               </div>
             ) : (
               <span
-                className={selectedOption ? "text-gray-900" : "text-gray-400"}
+                className={
+                  selectedOption
+                    ? "text-gray-900  text-sm"
+                    : "text-gray-400  text-sm"
+                }
               >
                 {selectedOption ? selectedOption.label : placeholder}
               </span>
             )}
             <span className="absolute right-3 top-1/2 -translate-y-1/2">
-              <svg
-                className={cn(
-                  "w-4 h-4 transition-transform",
-                  isOpen && "rotate-180"
-                )}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
+              {selectedOptions.length > 0 || selectedOption ? (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onChange?.([]);
+                    setIsOpen(false);
+                  }}
+                  className="flex items-center hover:text-blue-800"
+                >
+                  <CloseIcon />
+                </button>
+              ) : (
+                <DownArrow
+                  className={cn("transition-transform", isOpen && "rotate-180")}
                 />
-              </svg>
+              )}
             </span>
           </button>
 
@@ -173,7 +167,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
                 className="absolute z-50 w-full mt-1 bg-white border border-gray-300 rounded-sm shadow-lg max-h-60 overflow-auto"
               >
                 {searchable && (
-                  <div className="p-2 border-b">
+                  <div className="p-2 border-b border-b-gray-200">
                     <Input
                       placeholder="Search..."
                       value={searchTerm}
@@ -193,38 +187,23 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
                         ? selectedValues.includes(option.value)
                         : option.value === value;
                       return (
-                        <div>
-                          <button
-                            key={option.value}
-                            type="button"
-                            onClick={() =>
-                              !option.disabled && handleSelect(option.value)
-                            }
-                            className={cn(
-                              "w-full px-3 py-2 text-left text-sm transition-colors flex items-center gap-4",
-                              "hover:bg-blue-50",
-                              isSelected && "bg-blue-100 text-blue-700",
-                              option.disabled && "opacity-50 cursor-not-allowed"
-                            )}
-                            disabled={option.disabled}
-                          >
-                            {isMulti && <Checkbox checked={isSelected} />}
-                            <span>{option.label}</span>
-                            {/* {isMulti && isSelected && (
-                              <svg
-                                className="w-4 h-4"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                              >
-                                <path
-                                  fillRule="evenodd"
-                                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                  clipRule="evenodd"
-                                />
-                              </svg>
-                            )} */}
-                          </button>
-                        </div>
+                        <button
+                          key={option.value}
+                          type="button"
+                          onClick={() =>
+                            !option.disabled && handleSelect(option.value)
+                          }
+                          className={cn(
+                            "w-full px-3 py-2 text-left text-sm transition-colors flex items-center gap-4 border-b border-b-gray-200",
+                            "hover:bg-gray-50",
+                            isSelected && "bg-blue-50 text-blue-700",
+                            option.disabled && "opacity-50 cursor-not-allowed"
+                          )}
+                          disabled={option.disabled}
+                        >
+                          {isMulti && <Checkbox checked={isSelected} />}
+                          <span>{option.label}</span>
+                        </button>
                       );
                     })
                   )}
