@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import React, { ButtonHTMLAttributes, forwardRef } from "react";
 import { cn } from "../../utils/cn";
 import Spinner from "../Spinner/Spinner";
@@ -12,7 +11,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     | "danger"
     | "link"
     | "destructive";
-  size?: "sm" | "md" | "lg" | "xl" | "icon";
+  size?: "sm" | "md" | "lg" | "icon";
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
@@ -48,7 +47,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       secondary:
         "bg-secondary text-white hover:bg-secondary-hover focus-visible:ring-slate-500 active:bg-slate-800 shadow-sm",
       outline:
-        "border-2 border-primary text-primary bg-transparent hover:bg-blue-50 focus-visible:ring-blue-500 active:bg-blue-100",
+        "border border-primary text-primary bg-transparent hover:bg-blue-50 focus-visible:ring-blue-500 active:bg-blue-100",
       ghost:
         "text-gray-700 bg-transparent hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-gray-500 active:bg-gray-200",
       danger:
@@ -69,7 +68,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isDisabled = disabled || isLoading;
 
     return (
-      <motion.button
+      <button
         ref={ref}
         // whileTap={{ scale: isDisabled ? 1 : 0.98 }}
         // whileHover={{ scale: isDisabled ? 1 : 1.01 }}
@@ -95,7 +94,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {!isLoading && rightIcon && !iconOnly && (
           <span className="inline-flex">{rightIcon}</span>
         )}
-      </motion.button>
+      </button>
     );
   }
 );

@@ -1,8 +1,9 @@
 import CloseIcon from "@/assets/CloseIcon";
 import DownArrow from "@/assets/DownArrow";
 import { AnimatePresence, motion } from "framer-motion";
-import { SelectHTMLAttributes, forwardRef, useState } from "react";
+import { SelectHTMLAttributes, forwardRef, useRef, useState } from "react";
 import { useClickOutside } from "../../hooks/useClickOutside";
+import { useDropdownPosition } from "../../hooks/useDropdownPosition";
 import { cn } from "../../utils/cn";
 import { Checkbox } from "../Checkbox";
 import { Input } from "../Input";
@@ -44,6 +45,13 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
     const [isOpen, setIsOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const dropdownRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false));
+    const buttonRef = useRef<HTMLButtonElement>(null);
+
+    const { openUpward } = useDropdownPosition({
+      isOpen,
+      triggerRef: buttonRef,
+      dropdownHeight: 240,
+    });
 
     const selectedValues = isMulti ? (Array.isArray(value) ? value : []) : [];
     const selectedOption = !isMulti
@@ -90,6 +98,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
         )}
         <div className="relative" ref={dropdownRef}>
           <button
+            ref={buttonRef}
             type="button"
             onClick={() => !disabled && setIsOpen(!isOpen)}
             className={cn(
@@ -99,7 +108,6 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
               error
                 ? "border-red-500 focus:ring-red-500"
                 : "border-gray-300 hover:border-gray-400",
-              // (isMulti && selectedOptions.length > 0) ? "px-1.5": "px-2.5",
               className
             )}
             disabled={disabled}
@@ -160,11 +168,14 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
           <AnimatePresence>
             {isOpen && (
               <motion.div
-                initial={{ opacity: 0, y: -10 }}
+                initial={{ opacity: 0, y: openUpward ? 10 : -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                exit={{ opacity: 0, y: openUpward ? 10 : -10 }}
                 transition={{ duration: 0.2 }}
-                className="absolute z-50 w-full mt-1 bg-white border border-gray-300 rounded-sm shadow-lg max-h-60 overflow-auto"
+                className={cn(
+                  "absolute z-50 w-full bg-white border border-gray-300 rounded-sm shadow-lg max-h-60 overflow-auto",
+                  openUpward ? "bottom-full mb-1" : "top-full mt-1"
+                )}
               >
                 {searchable && (
                   <div className="p-2 border-b border-b-gray-200">

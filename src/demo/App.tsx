@@ -164,7 +164,7 @@ const options = [
         component: <SelectExample1 />,
       },
       {
-        title: "Searchable",
+        title: "Multi Select",
         code: `const [value, setValue] = useState("");
 const countries = [
   { value: 'us', label: 'United States' },
@@ -178,10 +178,10 @@ const countries = [
   value={value}
   onChange={(val) => setValue(val as string)}
 />`,
-        component: <SelectExample2 />,
+        component: <SelectExample3 />,
       },
       {
-        title: "Multi-Select",
+        title: "Searchable Select",
         code: `const [values, setValues] = useState<string[]>([]);
 const skills = [
   { value: 'react', label: 'React' },
@@ -197,7 +197,7 @@ const skills = [
   isMulti
   placeholder="Select multiple skills"
 />`,
-        component: <SelectExample3 />,
+        component: <SelectExample2 />,
       },
     ],
   },
