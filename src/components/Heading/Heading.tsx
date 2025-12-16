@@ -26,22 +26,22 @@ export const Heading: React.FC<HeadingProps> = ({
   className,
 }) => {
   const sizes = {
-    xs: "text-xs font-bold",
-    sm: "text-sm font-bold",
-    md: "text-base font-bold",
-    lg: "text-lg font-bold",
-    xl: "text-xl font-bold",
-    "2xl": "text-2xl font-bold",
-    "3xl": "text-3xl font-bold",
-    "4xl": "text-4xl font-bold",
-    "5xl": "text-5xl font-bold",
-    "6xl": "text-6xl font-bold",
-    "7xl": "text-7xl font-bold",
-    "8xl": "text-8xl font-bold",
-    "9xl": "text-9xl font-bold",
+    xs: "text-xs",
+    sm: "text-sm",
+    md: "text-base",
+    lg: "text-lg",
+    xl: "text-xl",
+    "2xl": "text-2xl",
+    "3xl": "text-3xl",
+    "4xl": "text-4xl",
+    "5xl": "text-5xl",
+    "6xl": "text-6xl",
+    "7xl": "text-7xl",
+    "8xl": "text-8xl",
+    "9xl": "text-9xl",
   };
 
-  return <p className={cn(sizes[size], className)}>{children}</p>;
+  return <p className={cn("font-[600] tracking-wide",sizes[size], className)}>{children}</p>;
 };
 
 Heading.displayName = "Heading";

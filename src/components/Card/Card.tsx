@@ -1,5 +1,6 @@
 import React, { ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { Heading } from "../Heading";
 
 export interface CardProps {
   children: ReactNode;
@@ -34,7 +35,7 @@ export const Card: React.FC<CardProps> = ({
   return (
     <div
       className={cn(
-        "rounded-lg transition-all duration-200",
+        "rounded-sm transition-all duration-200",
         variants[variant],
         paddings[padding],
         hoverable && "hover:shadow-lg cursor-pointer",
@@ -54,14 +55,16 @@ export const CardHeader: React.FC<{
   children: ReactNode;
   className?: string;
 }> = ({ children, className }) => (
-  <div className={cn("mb-4", className)}>{children}</div>
+  <div className={cn("mb-4", className)}>
+    <Heading size="2xl" className="font-medium">{children}</Heading>
+  </div>
 );
 
 export const CardBody: React.FC<{
   children: ReactNode;
   className?: string;
 }> = ({ children, className }) => (
-  <div className={cn("mb-4", className)}>{children}</div>
+  <div className={cn("mb-5", className)}>{children}</div>
 );
 
 export const CardFooter: React.FC<{

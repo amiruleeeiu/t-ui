@@ -26,22 +26,32 @@ export const Text: React.FC<TextProps> = ({
   className,
 }) => {
   const sizes = {
-    xs: "text-xs font-semibold",
-    sm: "text-sm font-semibold",
-    md: "text-base font-semibold",
-    lg: "text-lg font-semibold",
-    xl: "text-xl font-semibold",
-    "2xl": "text-2xl font-semibold",
-    "3xl": "text-3xl font-semibold",
-    "4xl": "text-4xl font-semibold",
-    "5xl": "text-5xl font-semibold",
-    "6xl": "text-6xl font-semibold",
-    "7xl": "text-7xl font-semibold",
-    "8xl": "text-8xl font-semibold",
-    "9xl": "text-9xl font-semibold",
+    xs: "text-xs ",
+    sm: "text-sm ",
+    md: "text-base ",
+    lg: "text-lg ",
+    xl: "text-xl ",
+    "2xl": "text-2xl ",
+    "3xl": "text-3xl ",
+    "4xl": "text-4xl ",
+    "5xl": "text-5xl ",
+    "6xl": "text-6xl ",
+    "7xl": "text-7xl ",
+    "8xl": "text-8xl ",
+    "9xl": "text-9xl ",
   };
 
-  return <p className={cn(sizes[size], className)}>{children}</p>;
+  return (
+    <p
+      className={cn(
+        "tracking-[0.00938em] leading-6 font-semibold",
+        sizes[size],
+        className
+      )}
+    >
+      {children}
+    </p>
+  );
 };
 
 Text.displayName = "Text";

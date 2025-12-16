@@ -1,3 +1,6 @@
+import DownArrow from "@/assets/DownArrow";
+import { Heading } from "@/components/Heading";
+import Image from "@/components/Image/Image";
 import { Text } from "@/components/Text";
 import { useState } from "react";
 import { ToastProvider, useToast } from "../contexts/ToastContext";
@@ -89,8 +92,14 @@ const componentExamples: Record<
 </Button>`,
         component: (
           <div className="flex flex-wrap gap-3">
-            <Button leftIcon={<span>→</span>}>With Left Icon</Button>
-            <Button rightIcon={<span>←</span>}>With Right Icon</Button>
+            <Button leftIcon={<DownArrow className="stroke-white" size="md" />}>
+              With Left Icon
+            </Button>
+            <Button
+              rightIcon={<DownArrow className="stroke-white" size="sm" />}
+            >
+              With Right Icon
+            </Button>
           </div>
         ),
       },
@@ -430,6 +439,61 @@ toast({
           </div>
         ),
       },
+      {
+        title: "Card with image.",
+        code: `<Card>
+              {/* <CardHeader>Living room Sofa</CardHeader> */}
+              <CardBody className="flex flex-col gap-6">
+                <img
+                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80"
+                  alt=""
+                  className="rounded-sm"
+                />
+                <div className="flex flex-col gap-3 px-5">
+                  <Heading size="xl">Living room Sofa</Heading>
+                  <Text size="lg">
+                    This sofa is perfect for modern tropical spaces, baroque
+                    inspired spaces.
+                  </Text>
+                  <Text size="2xl" className="font-bold text-gray-700">
+                    $450
+                  </Text>
+                </div>
+              </CardBody>
+              <CardFooter className="flex gap-2 px-5 pb-5">
+                <Button>Buy Now</Button>
+                <Button variant="ghost">Add to card</Button>
+              </CardFooter>
+            </Card>`,
+        component: (
+          <div className="max-w-sm">
+            <Card padding="none">
+              {/* <CardHeader>Living room Sofa</CardHeader> */}
+              <CardBody className="flex flex-col gap-6">
+                <Image
+                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80"
+                  alt="Card Image"
+                  className="rounded-sm"
+                />
+                <div className="flex flex-col gap-3 px-5">
+                  <Heading size="xl">Living room Sofa</Heading>
+                  <Text size="lg">
+                    This sofa is perfect for modern tropical spaces, baroque
+                    inspired spaces.
+                  </Text>
+                  <Text size="2xl" className="font-bold text-gray-700">
+                    $450
+                  </Text>
+                </div>
+              </CardBody>
+              <CardFooter className="flex gap-2 px-5 pb-5">
+                <Button>Buy Now</Button>
+                <Button variant="ghost">Add to card</Button>
+              </CardFooter>
+            </Card>
+          </div>
+        ),
+      },
     ],
   },
   badge: {
@@ -717,18 +781,25 @@ function ModalExample() {
       >
         <Modal.Header>
           <div>
-            <Modal.Title>Delete Account</Modal.Title>
+            <Modal.Title>Modal title</Modal.Title>
           </div>
         </Modal.Header>
 
         <Modal.Body>
-          <Text>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit,
-            praesentium corporis delectus velit, molestias error id, similique
-            voluptatum architecto nobis rem unde iste ullam repellendus deserunt
-            modi tempore quisquam aperiam aut? Odit sit alias, voluptate, illo
-            maiores quisquam saepe deserunt dolore magni veniam dolorem id ut
-            aliquam hic blanditiis temporibus in nemo sapiente? Nam alias,
+          <Text size="lg">
+            Cras mattis consectetur purus sit amet fermentum. Cras justo odio,
+            dapibus ac facilisis in, egestas eget quam. Morbi leo risus, porta
+            ac consectetur ac, vestibulum at eros.
+          </Text>
+          <Text size="lg">
+            Praesent commodo cursus magna, vel scelerisque nisl consectetur et.
+            Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor
+            auctor.
+          </Text>
+          <Text size="lg">
+            Aenean lacinia bibendum nulla sed consectetur. Praesent commodo
+            cursus magna, vel scelerisque nisl consectetur et. Donec sed odio
+            dui. Donec ullamcorper nulla non metus auctor fringilla.
           </Text>
         </Modal.Body>
 
@@ -736,7 +807,7 @@ function ModalExample() {
           <Button variant="destructive" onClick={close}>
             Cancel
           </Button>
-          <Button>Submit</Button>
+          <Button>Save</Button>
         </Modal.Footer>
       </Modal>
     </>
@@ -859,7 +930,7 @@ function AccordionExample() {
       content: "Yes, fully customizable!",
     },
   ];
-  return <Accordion items={items} />;
+  return <Accordion items={items} className="bg-white" />;
 }
 
 function TabsExample() {
@@ -951,9 +1022,9 @@ function DemoContent() {
                       setActiveComponent(comp);
                       setActiveTab({});
                     }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
+                    className={`w-full text-left px-3 py-2 rounded-sm font-semibold transition-colors ${
                       activeComponent === comp
-                        ? "bg-primary-50 text-primary-700 font-medium"
+                        ? "bg-primary-50 text-primary-700 bg-blue-100"
                         : "text-gray-700 hover:bg-gray-100"
                     }`}
                   >
@@ -993,7 +1064,7 @@ function DemoContent() {
                   </CardHeader>
                   <CardBody>
                     {/* Tabs */}
-                    <div className="flex border-b border-gray-200 mb-4">
+                    <div className="flex border-b border-gray-200 mb-4 pb-3">
                       <button
                         onClick={() =>
                           setActiveTab({
@@ -1001,10 +1072,10 @@ function DemoContent() {
                             [`${activeComponent}-${index}`]: 0,
                           })
                         }
-                        className={`px-4 py-2 font-medium text-sm transition-colors relative ${
+                        className={`px-4 py-2  text-sm transition-colors relative rounded-sm font-semibold ${
                           currentTab === 0
-                            ? "text-primary-600"
-                            : "text-gray-600 hover:text-gray-900"
+                            ? "text-primary-600  bg-gray-200"
+                            : "text-gray-600  hover:text-gray-900"
                         }`}
                       >
                         Preview
@@ -1019,10 +1090,10 @@ function DemoContent() {
                             [`${activeComponent}-${index}`]: 1,
                           })
                         }
-                        className={`px-4 py-2 font-medium text-sm transition-colors relative ${
+                        className={`px-4 py-2 font-semibold  text-sm transition-colors rounded-sm relative ${
                           currentTab === 1
-                            ? "text-primary-600"
-                            : "text-gray-600 hover:text-gray-900"
+                            ? "text-primary-600 bg-gray-200"
+                            : "text-gray-600  hover:text-gray-900"
                         }`}
                       >
                         Code

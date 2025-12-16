@@ -4,6 +4,7 @@ import React, { ReactNode, useRef } from "react";
 import { useBodyScrollLock } from "../../hooks";
 import { useEscapeKey } from "../../hooks/useEscapeKey";
 import { cn } from "../../utils/cn";
+import Flex from "../Flex/Flex";
 import { Heading } from "../Heading";
 import { IconButton } from "../IconButton/IconButton";
 
@@ -12,7 +13,7 @@ export interface ModalProps {
   onClose: () => void;
   children: ReactNode;
   size?: "sm" | "md" | "lg" | "xl" | "full";
-  placement?: "center" | "top" | "bottom" | "left" | "right";
+  placement?: "center" | "top" | "bottom";
   closeOnOverlayClick?: boolean;
   showCloseButton?: boolean;
   className?: string;
@@ -56,14 +57,15 @@ const ModalBody: React.FC<ModalBodyProps> = ({ children, className }) => {
 
 const ModalFooter: React.FC<ModalFooterProps> = ({ children, className }) => {
   return (
-    <div
+    <Flex
+      justify="end"
       className={cn(
-        "flex items-center justify-end gap-3 px-6 py-3 border-t border-gray-200 shrink-0",
+        " gap-3 px-6 py-3 border-t border-gray-200 shrink-0",
         className
       )}
     >
       {children}
-    </div>
+    </Flex>
   );
 };
 
@@ -72,7 +74,10 @@ const ModalTitle: React.FC<{ children: ReactNode; className?: string }> = ({
   className,
 }) => {
   return (
-    <Heading size="xl" className={cn(" text-gray-800 tracking-tight", className)}>
+    <Heading
+      size="xl"
+      className={cn(" text-gray-800 tracking-wide", className)}
+    >
       {children}
     </Heading>
   );
@@ -176,13 +181,13 @@ export const Modal: React.FC<ModalProps> & {
           >
             {/* Close Button */}
             {showCloseButton && (
-              <div className="absolute top-4 right-4 z-10">
+              <div className="absolute top-3 right-4 z-10">
                 <IconButton
                   onClick={onClose}
                   aria-label="Close modal"
                   className="hover:bg-gray-100 transition-colors"
                 >
-                  <CloseIcon />
+                  <CloseIcon size="lg" />
                 </IconButton>
               </div>
             )}

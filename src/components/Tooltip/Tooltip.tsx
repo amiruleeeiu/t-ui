@@ -60,7 +60,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.15 }}
             className={cn(
-              "absolute z-50 px-3 py-2 text-sm text-white bg-gray-900 rounded-lg whitespace-nowrap",
+              "absolute z-50 px-3 py-2 text-sm text-white bg-gray-900 rounded-sm whitespace-nowrap",
               positions[position],
               className
             )}

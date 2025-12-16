@@ -59,7 +59,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           onClick={() => onPageChange(1)}
           disabled={currentPage === 1}
           className={cn(
-            "px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+            "px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200",
             "focus:outline-none focus:ring-2 focus:ring-blue-500",
             currentPage === 1
               ? "text-gray-400 cursor-not-allowed"
@@ -74,7 +74,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         className={cn(
-          "px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+          "px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200",
           "focus:outline-none focus:ring-2 focus:ring-blue-500",
           currentPage === 1
             ? "text-gray-400 cursor-not-allowed"
@@ -102,7 +102,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           onClick={() => typeof page === "number" && onPageChange(page)}
           disabled={page === "..."}
           className={cn(
-            "min-w-[40px] px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+            "min-w-[40px] px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200",
             "focus:outline-none focus:ring-2 focus:ring-blue-500",
             page === currentPage
               ? "bg-blue-600 text-white"
@@ -119,7 +119,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         className={cn(
-          "px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+          "px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200",
           "focus:outline-none focus:ring-2 focus:ring-blue-500",
           currentPage === totalPages
             ? "text-gray-400 cursor-not-allowed"
@@ -146,7 +146,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           onClick={() => onPageChange(totalPages)}
           disabled={currentPage === totalPages}
           className={cn(
-            "px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+            "px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200",
             "focus:outline-none focus:ring-2 focus:ring-blue-500",
             currentPage === totalPages
               ? "text-gray-400 cursor-not-allowed"
