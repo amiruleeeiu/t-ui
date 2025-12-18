@@ -1,13 +1,13 @@
-# TUI - Modern React UI Component Library
+# FlowTail - Modern React UI Component Library
 
 <div align="center">
   <h3>A beautiful, modern React component library built with Tailwind CSS and Framer Motion</h3>
-  <p>20+ fully customizable components with smooth animations</p>
+  <p>30+ fully customizable components with smooth animations</p>
 </div>
 
 ## ✨ Features
 
-- 🎨 **20+ Components** - All essential UI components you need
+- 🎨 **30+ Components** - All essential UI components you need
 - 🎭 **Smooth Animations** - Powered by Framer Motion
 - 🎯 **TypeScript** - Full type safety and IntelliSense
 - 🎨 **Tailwind CSS** - Easily customizable with utility classes
@@ -19,11 +19,11 @@
 ## 📦 Installation
 
 ```bash
-npm install @bsa/tui
+npm install flowtail
 # or
-yarn add @bsa/tui
+yarn add flowtail
 # or
-pnpm add @bsa/tui
+pnpm add flowtail
 ```
 
 ## 🚀 Quick Start
@@ -31,13 +31,13 @@ pnpm add @bsa/tui
 1. Import the CSS in your main file:
 
 ```tsx
-import "@bsa/tui/styles.css";
+import "flowtail/styles.css";
 ```
 
 2. Import and use components:
 
 ```tsx
-import { Button, Input, Modal } from "@bsa/tui";
+import { Button, Input, Modal } from "flowtail";
 
 function App() {
   return (
@@ -61,6 +61,7 @@ function App() {
 - **Textarea** - Multi-line text input
 - **Switch** - Toggle switch with smooth animation
 - **FileUpload** - Drag-and-drop file upload
+- **IconButton** - Compact icon-based button
 
 ### Overlay Components
 
@@ -68,6 +69,7 @@ function App() {
 - **Drawer** - Slide-in panel from any direction
 - **Tooltip** - Contextual information on hover
 - **Toast** - Notification messages
+- **Popover** - Floating content container
 
 ### Data Display
 
@@ -77,18 +79,31 @@ function App() {
 - **Accordion** - Collapsible content sections
 - **Tabs** - Tabbed interface with multiple variants
 
+### Layout Components
+
+- **Container** - Content wrapper with max-width
+- **Flex** - Flexbox layout utility
+- **Center** - Center content horizontally and vertically
+
+### Typography
+
+- **Heading** - Heading component with multiple sizes
+- **Text** - Text component with variants
+
 ### Utility Components
 
 - **Loader** - Multiple loading spinner variants
+- **Spinner** - Loading spinner with customizable size
 - **Pagination** - Navigate through pages of data
 - **Datepicker** - Calendar date picker
+- **Image** - Enhanced image component
 
 ## 💡 Usage Examples
 
 ### Button
 
 ```tsx
-import { Button } from "@bsa/tui";
+import { Button } from "flowtail";
 
 <Button variant="primary" size="md" isLoading={false}>
   Click me
@@ -98,7 +113,7 @@ import { Button } from "@bsa/tui";
 ### Modal with Toast
 
 ```tsx
-import { Modal, Button, ToastProvider, useToast } from "@bsa/tui";
+import { Modal, Button, ToastProvider, useToast } from "flowtail";
 
 function MyComponent() {
   const [isOpen, setIsOpen] = useState(false);
@@ -123,7 +138,7 @@ function MyComponent() {
 ### Table
 
 ```tsx
-import { Table } from "@bsa/tui";
+import { Table } from "flowtail";
 
 const data = [
   { id: 1, name: "John", email: "john@example.com" },
@@ -142,7 +157,7 @@ const columns = [
 ### Select with Search
 
 ```tsx
-import { Select } from "@bsa/tui";
+import { Select } from "flowtail";
 
 const options = [
   { value: "1", label: "Option 1" },

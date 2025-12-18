@@ -124,12 +124,18 @@ const componentExamples: Record<
 />`,
         component: (
           <div className="space-y-4 max-w-md">
-            <Input label="Email" placeholder="Enter your email" type="email" />
-            <Input
-              label="Password"
-              placeholder="Enter password"
-              type="password"
-            />
+            <Input.Root>
+              <Input.Label>Email</Input.Label>
+              <Input.Wrapper>
+                <Input.Field placeholder="Enter your email" type="email" />
+              </Input.Wrapper>
+            </Input.Root>
+            <Input.Root>
+              <Input.Label>Password</Input.Label>
+              <Input.Wrapper>
+                <Input.Field placeholder="Enter password" type="password" />
+              </Input.Wrapper>
+            </Input.Root>
           </div>
         ),
       },
@@ -145,8 +151,20 @@ const componentExamples: Record<
 />`,
         component: (
           <div className="space-y-4 max-w-md">
-            <Input label="Username" error="Username is required" size="md" />
-            <Input label="Website" helperText="Enter your website URL" />
+            <Input.Root error="Username is required" size="md">
+              <Input.Label>Username</Input.Label>
+              <Input.Wrapper>
+                <Input.Field placeholder="Enter username" />
+              </Input.Wrapper>
+              <Input.Error />
+            </Input.Root>
+            <Input.Root>
+              <Input.Label>Website</Input.Label>
+              <Input.Wrapper>
+                <Input.Field placeholder="Enter your website URL" />
+              </Input.Wrapper>
+              <Input.HelperText>Enter your website URL</Input.HelperText>
+            </Input.Root>
           </div>
         ),
       },

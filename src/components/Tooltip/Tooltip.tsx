@@ -18,7 +18,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
   className,
 }) => {
   const [isVisible, setIsVisible] = useState(false);
-  let timeoutId: NodeJS.Timeout;
+  let timeoutId: ReturnType<typeof setTimeout>;
 
   const showTooltip = () => {
     timeoutId = setTimeout(() => setIsVisible(true), delay);

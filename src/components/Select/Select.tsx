@@ -179,12 +179,14 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
               >
                 {searchable && (
                   <div className="p-2 border-b border-b-gray-200">
-                    <Input
-                      placeholder="Search..."
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                      onClick={(e) => e.stopPropagation()}
-                    />
+                    <Input.Root size="sm">
+                      <Input.Field
+                        placeholder="Search..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onClick={(e) => e.stopPropagation()}
+                      />
+                    </Input.Root>
                   </div>
                 )}
                 <div className="py-1">

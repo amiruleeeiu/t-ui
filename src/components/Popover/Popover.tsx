@@ -109,12 +109,13 @@ const PopoverTrigger = ({ children, asChild = false }: PopoverTriggerProps) => {
 
   if (asChild) {
     return React.cloneElement(children, {
+      // @ts-ignore - ref forwarding through cloneElement
       ref: triggerRef,
       onClick: (e: React.MouseEvent) => {
         (children.props as any).onClick?.(e);
         toggle();
       },
-    });
+    } as any);
   }
 
   return (

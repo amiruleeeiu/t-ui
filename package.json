@@ -1,6 +1,6 @@
 {
-  "name": "FlowTail",
-  "version": "1.0.0",
+  "name": "flowtail",
+  "version": "1.0.1",
   "description": "",
   "type": "module",
   "main": "./dist/index.cjs",

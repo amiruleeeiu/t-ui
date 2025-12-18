@@ -29,7 +29,6 @@ export type { CheckboxProps } from "./components/Checkbox";
 export type { DatepickerProps } from "./components/Datepicker";
 export type { DrawerProps } from "./components/Drawer";
 export type { FileUploadProps } from "./components/FileUpload";
-export type { InputProps } from "./components/Input";
 export type { LoaderProps } from "./components/Loader";
 export type { ModalProps } from "./components/Modal";
 export type { PaginationProps } from "./components/Pagination";

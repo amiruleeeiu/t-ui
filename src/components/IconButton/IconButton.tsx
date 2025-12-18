@@ -1,9 +1,9 @@
-import { motion } from "framer-motion";
 import React, { ButtonHTMLAttributes, forwardRef } from "react";
 import { cn } from "../../utils/cn";
 import Spinner from "../Spinner/Spinner";
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface IconButtonProps
+  extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?:
     | "primary"
     | "secondary"
@@ -21,7 +21,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   iconOnly?: boolean;
 }
 
-export const IconButton = forwardRef<HTMLButtonElement, ButtonProps>(
+export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
   (
     {
       children,
@@ -45,7 +45,7 @@ export const IconButton = forwardRef<HTMLButtonElement, ButtonProps>(
     const isDisabled = disabled || isLoading;
 
     return (
-      <motion.button
+      <button
         ref={ref}
         // whileTap={{ scale: isDisabled ? 1 : 0.98 }}
         // whileHover={{ scale: isDisabled ? 1 : 1.01 }}
@@ -53,7 +53,7 @@ export const IconButton = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         {...props}
       >
-        {isLoading && !iconOnly && <Spinner size={size} />}
+        {isLoading && !iconOnly && <Spinner size="icon" />}
         {isLoading && iconOnly && <Spinner size="icon" />}
         {!isLoading && leftIcon && !iconOnly && (
           <span className="inline-flex">{leftIcon}</span>
@@ -65,7 +65,7 @@ export const IconButton = forwardRef<HTMLButtonElement, ButtonProps>(
         {!isLoading && rightIcon && !iconOnly && (
           <span className="inline-flex">{rightIcon}</span>
         )}
-      </motion.button>
+      </button>
     );
   }
 );

@@ -29,7 +29,7 @@ const sizeClasses = {
 };
 
 // Root Component
-interface InputRootProps {
+export interface InputRootProps {
   children: React.ReactNode;
   error?: string;
   disabled?: boolean;
