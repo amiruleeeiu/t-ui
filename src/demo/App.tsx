@@ -1,6 +1,7 @@
 import DownArrow from "@/assets/DownArrow";
 import { Heading } from "@/components/Heading";
 import Image from "@/components/Image/Image";
+import { Popover } from "@/components/Popover/Popover";
 import { Text } from "@/components/Text";
 import { useState } from "react";
 import { ToastProvider, useToast } from "../contexts/ToastContext";
@@ -328,6 +329,17 @@ const skills = [
   <p>Modal content</p>
 </Modal>`,
         component: <ModalExample />,
+      },
+      {
+        title: "Form Modal",
+        code: `const { isOpen, open, close } = useDisclosure();
+
+<Button onClick={open}>Open Modal</Button>
+
+<Modal isOpen={isOpen} onClose={close} title="Modal Title">
+  <p>Modal content</p>
+</Modal>`,
+        component: <FormModalExample />,
       },
     ],
   },
@@ -764,6 +776,27 @@ function SwitchExample() {
         checked={switch2}
         onChange={(e) => setSwitch2(e.target.checked)}
       />
+      <Popover.Root>
+        <Popover.Trigger asChild>
+          <Button>Settings</Button>
+        </Popover.Trigger>
+        <Popover.Content position="bottom" align="end" className="w-80">
+          <Popover.Header>
+            <div className="flex items-center justify-between">
+              <h3 className="font-semibold">Settings</h3>
+              <Popover.Close />
+            </div>
+          </Popover.Header>
+          <Popover.Body>
+            <div className="space-y-2">
+              <p>Configure your preferences</p>
+            </div>
+          </Popover.Body>
+          {/* <Popover.Footer>
+            <Button size="sm">Save</Button>
+          </Popover.Footer> */}
+        </Popover.Content>
+      </Popover.Root>
     </div>
   );
 }
@@ -801,6 +834,47 @@ function ModalExample() {
             cursus magna, vel scelerisque nisl consectetur et. Donec sed odio
             dui. Donec ullamcorper nulla non metus auctor fringilla.
           </Text>
+        </Modal.Body>
+
+        <Modal.Footer>
+          <Button variant="destructive" onClick={close}>
+            Cancel
+          </Button>
+          <Button>Save</Button>
+        </Modal.Footer>
+      </Modal>
+    </>
+  );
+}
+
+function FormModalExample() {
+  const { isOpen, open, close } = useDisclosure();
+  return (
+    <>
+      <Button onClick={open}>Open Modal</Button>
+      <Modal isOpen={isOpen} onClose={close} closeOnOverlayClick={false}>
+        <Modal.Header>
+          <div>
+            <Modal.Title>Modal title</Modal.Title>
+          </div>
+        </Modal.Header>
+
+        <Modal.Body>
+          <div className="space-y-4">
+            <Input.Root error={"Error message"}>
+              <Input.Label>Email</Input.Label>
+              <Input.Wrapper>
+                <Input.Field type="email" placeholder="Enter email" />
+              </Input.Wrapper>
+              <Input.Error />
+            </Input.Root>
+            <Input.Root>
+              <Input.Label>Password</Input.Label>
+              <Input.Wrapper>
+                <Input.Field type="password" placeholder="Enter password" />
+              </Input.Wrapper>
+            </Input.Root>
+          </div>
         </Modal.Body>
 
         <Modal.Footer>
