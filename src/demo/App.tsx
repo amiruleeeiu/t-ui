@@ -2,6 +2,7 @@ import DownArrow from "@/assets/DownArrow";
 import { Heading } from "@/components/Heading";
 import Image from "@/components/Image/Image";
 import { Popover } from "@/components/Popover/Popover";
+import { Tabs } from "@/components/Tabs/Tabs";
 import { Text } from "@/components/Text";
 import { useState } from "react";
 import { ToastProvider, useToast } from "../contexts/ToastContext";
@@ -26,7 +27,6 @@ import {
   Select,
   Switch,
   Table,
-  Tabs,
   Textarea,
   Tooltip,
 } from "../index";
@@ -623,12 +623,17 @@ const columns = [
     examples: [
       {
         title: "Tab Variants",
-        code: `const tabs = [
-  { id: '1', label: 'Tab 1', content: <div>Content 1</div> },
-  { id: '2', label: 'Tab 2', content: <div>Content 2</div> },
-];
+        code: `<Tabs defaultValue="members" variant="default">
+  <Tabs.List>
+    <Tabs.Trigger value="members">Members</Tabs.Trigger>
+    <Tabs.Trigger value="projects">Projects</Tabs.Trigger>
+    <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
+  </Tabs.List>
 
-<Tabs tabs={tabs} variant="line" />`,
+  <Tabs.Content value="members">
+    Your content here
+  </Tabs.Content>
+</Tabs>`,
         component: <TabsExample />,
       },
     ],
@@ -1026,24 +1031,109 @@ function AccordionExample() {
 }
 
 function TabsExample() {
-  const tabs = [
-    {
-      id: "1",
-      label: "Overview",
-      content: <div className="p-4">Overview content</div>,
-    },
-    {
-      id: "2",
-      label: "Details",
-      content: <div className="p-4">Details content</div>,
-    },
-    {
-      id: "3",
-      label: "Settings",
-      content: <div className="p-4">Settings content</div>,
-    },
-  ];
-  return <Tabs tabs={tabs} variant="line" />;
+  return (
+    <div>
+      <div className="bg-white rounded-lg shadow-sm p-6">
+        <h2 className="text-xl font-semibold mb-6">Default Style</h2>
+        <Tabs defaultValue="members" variant="default">
+          <Tabs.List>
+            <Tabs.Trigger value="members">Members</Tabs.Trigger>
+            <Tabs.Trigger value="projects">Projects</Tabs.Trigger>
+            <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
+          </Tabs.List>
+
+          <Tabs.Content value="members">
+            <div className="text-gray-700">
+              <h3 className="text-lg font-semibold mb-2">Members</h3>
+              <p>Manage your team members and their permissions here.</p>
+            </div>
+          </Tabs.Content>
+
+          <Tabs.Content value="projects">
+            <div className="text-gray-700">
+              <h3 className="text-lg font-semibold mb-2">Projects</h3>
+              <p>View and manage all your projects in one place.</p>
+            </div>
+          </Tabs.Content>
+
+          <Tabs.Content value="settings">
+            <div className="text-gray-700">
+              <h3 className="text-lg font-semibold mb-2">Settings</h3>
+              <p>Configure your application settings and preferences.</p>
+            </div>
+          </Tabs.Content>
+        </Tabs>
+      </div>
+
+      {/* Underline Style */}
+      <div className="bg-white rounded-lg shadow-sm p-6">
+        <h2 className="text-xl font-semibold mb-6">Underline Style</h2>
+        <Tabs defaultValue="profile" variant="underline">
+          <Tabs.List>
+            <Tabs.Trigger value="profile">Profile</Tabs.Trigger>
+            <Tabs.Trigger value="account">Account</Tabs.Trigger>
+            <Tabs.Trigger value="notifications">Notifications</Tabs.Trigger>
+          </Tabs.List>
+
+          <Tabs.Content value="profile">
+            <div className="text-gray-700">
+              <h3 className="text-lg font-semibold mb-2">Profile Settings</h3>
+              <p>Manage your profile information and preferences</p>
+            </div>
+          </Tabs.Content>
+
+          <Tabs.Content value="account">
+            <div className="text-gray-700">
+              <h3 className="text-lg font-semibold mb-2">Account Settings</h3>
+              <p>Update your account details and security settings</p>
+            </div>
+          </Tabs.Content>
+
+          <Tabs.Content value="notifications">
+            <div className="text-gray-700">
+              <h3 className="text-lg font-semibold mb-2">
+                Notification Preferences
+              </h3>
+              <p>Choose how and when you want to be notified</p>
+            </div>
+          </Tabs.Content>
+        </Tabs>
+      </div>
+
+      {/* Pills Style */}
+      <div className="bg-white rounded-lg shadow-sm p-6">
+        <h2 className="text-xl font-semibold mb-6">Pills Style</h2>
+        <Tabs defaultValue="overview" variant="pills">
+          <Tabs.List>
+            <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+            <Tabs.Trigger value="analytics">Analytics</Tabs.Trigger>
+            <Tabs.Trigger value="reports">Reports</Tabs.Trigger>
+          </Tabs.List>
+
+          <Tabs.Content value="overview">
+            <div className="text-gray-700">
+              <h3 className="text-lg font-semibold mb-2">Overview</h3>
+              <p>Get a quick overview of your dashboard metrics</p>
+            </div>
+          </Tabs.Content>
+
+          <Tabs.Content value="analytics">
+            <div className="text-gray-700">
+              <h3 className="text-lg font-semibold mb-2">Analytics</h3>
+              <p>Deep dive into your analytics and insights</p>
+            </div>
+          </Tabs.Content>
+
+          <Tabs.Content value="reports">
+            <div className="text-gray-700">
+              <h3 className="text-lg font-semibold mb-2">Reports</h3>
+              <p>Generate and view detailed reports</p>
+            </div>
+          </Tabs.Content>
+        </Tabs>
+      </div>
+    </div>
+  );
 }
 
 function DatepickerExample() {

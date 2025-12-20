@@ -15,7 +15,6 @@ export { Radio } from "./components/Radio";
 export { Select } from "./components/Select";
 export { Switch } from "./components/Switch";
 export { Table } from "./components/Table";
-export { Tabs } from "./components/Tabs";
 export { Textarea } from "./components/Textarea";
 export { Toast } from "./components/Toast";
 export { Tooltip } from "./components/Tooltip";

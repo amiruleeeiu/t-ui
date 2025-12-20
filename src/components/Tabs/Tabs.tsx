@@ -1,88 +1,123 @@
-import { motion } from "framer-motion";
-import React, { ReactNode, useState } from "react";
-import { cn } from "../../utils/cn";
+import { createContext, ReactNode, useContext, useState } from "react";
 
-export interface Tab {
-  id: string;
-  label: string;
-  content: ReactNode;
-  disabled?: boolean;
+// Types
+interface TabsContextType {
+  activeTab: string;
+  setActiveTab: (value: string) => void;
+  variant: TabVariant;
 }
 
-export interface TabsProps {
-  tabs: Tab[];
-  defaultTab?: string;
-  variant?: "line" | "enclosed" | "soft";
+type TabVariant = "default" | "underline" | "pills";
+
+interface TabsProps {
+  children: ReactNode;
+  defaultValue: string;
+  variant?: TabVariant;
   className?: string;
-  onChange?: (tabId: string) => void;
 }
 
-export const Tabs: React.FC<TabsProps> = ({
-  tabs,
-  defaultTab,
-  variant = "line",
-  className,
-  onChange,
-}) => {
-  const [activeTab, setActiveTab] = useState(defaultTab || tabs[0]?.id);
+interface TabsListProps {
+  children: ReactNode;
+  className?: string;
+}
 
-  const handleTabChange = (tabId: string) => {
-    setActiveTab(tabId);
-    onChange?.(tabId);
-  };
+interface TabsTriggerProps {
+  value: string;
+  children: ReactNode;
+  className?: string;
+}
 
-  const activeTabContent = tabs.find((tab) => tab.id === activeTab)?.content;
+interface TabsContentProps {
+  value: string;
+  children: ReactNode;
+  className?: string;
+}
+
+// Tabs Context
+const TabsContext = createContext<TabsContextType | null>(null);
+
+const useTabs = (): TabsContextType => {
+  const context = useContext(TabsContext);
+  if (!context) {
+    throw new Error("Tabs components must be used within Tabs");
+  }
+  return context;
+};
+
+// Main Tabs Container
+export const Tabs = ({
+  children,
+  defaultValue,
+  variant = "default",
+  className = "",
+}: TabsProps) => {
+  const [activeTab, setActiveTab] = useState<string>(defaultValue);
 
   return (
-    <div className={cn("w-full", className)}>
-      <div
-        className={cn(
-          "flex gap-1",
-          variant === "line" && "border-b border-gray-200",
-          variant === "enclosed" && "border-b border-gray-200",
-          variant === "soft" && "bg-gray-100 rounded-lg p-1"
-        )}
-      >
-        {tabs.map((tab) => {
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => !tab.disabled && handleTabChange(tab.id)}
-              className={cn(
-                "relative px-4 py-2 font-medium text-sm transition-all duration-200",
-                "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-t-lg",
-                variant === "line" &&
-                  (isActive
-                    ? "text-blue-600"
-                    : "text-gray-600 hover:text-gray-900"),
-                variant === "enclosed" &&
-                  (isActive
-                    ? "bg-white border-t border-l border-r border-gray-200 text-blue-600"
-                    : "text-gray-600 hover:text-gray-900"),
-                variant === "soft" &&
-                  (isActive
-                    ? "bg-white text-blue-600 shadow-sm rounded-md"
-                    : "text-gray-600 hover:text-gray-900"),
-                tab.disabled && "opacity-50 cursor-not-allowed"
-              )}
-              disabled={tab.disabled}
-            >
-              {tab.label}
-              {variant === "line" && isActive && (
-                <motion.div
-                  layoutId="activeTab"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"
-                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                />
-              )}
-            </button>
-          );
-        })}
-      </div>
-      <div className="mt-4">{activeTabContent}</div>
+    <TabsContext.Provider value={{ activeTab, setActiveTab, variant }}>
+      <div className={className}>{children}</div>
+    </TabsContext.Provider>
+  );
+};
+
+// TabsList - Container for tab buttons
+const TabsList = ({ children, className = "" }: TabsListProps) => {
+  const { variant } = useTabs();
+
+  const baseStyles = "flex items-center";
+  const variantStyles: Record<TabVariant, string> = {
+    default: "border-b border-b-gray-300",
+    underline: "gap-8 border-b border-gray-300",
+    pills: "bg-gray-100 p-1 rounded-sm gap-1",
+  };
+
+  return (
+    <div className={`${baseStyles} ${variantStyles[variant]} ${className}`}>
+      {children}
     </div>
   );
 };
 
-Tabs.displayName = "Tabs";
+// TabsTrigger - Individual tab button
+const TabsTrigger = ({ value, children, className = "" }: TabsTriggerProps) => {
+  const { activeTab, setActiveTab, variant } = useTabs();
+  const isActive = activeTab === value;
+
+  const baseStyles =
+    "px-4 py-2 text-sm font-medium transition-all cursor-pointer select-none";
+
+  const variantStyles: Record<TabVariant, string> = {
+    default: isActive
+      ? "bg-white text-gray-900 border border-gray-300 border-b-0 rounded-t-sm mb-[-1px] relative z-10"
+      : "text-gray-600 hover:text-gray-900 border border-transparent border-b-0 mb-[-1px]",
+    underline: isActive
+      ? "text-gray-900 border-b-2 border-gray-900 -mb-px"
+      : "text-gray-600 hover:text-gray-900 border-b-2 border-transparent -mb-px",
+    pills: isActive
+      ? "bg-white text-gray-900 shadow-sm rounded-sm"
+      : "text-gray-600 hover:text-gray-900",
+  };
+
+  return (
+    <button
+      onClick={() => setActiveTab(value)}
+      className={`${baseStyles} ${variantStyles[variant]} ${className}`}
+    >
+      {children}
+    </button>
+  );
+};
+
+// TabsContent - Content panel
+const TabsContent = ({ value, children, className = "" }: TabsContentProps) => {
+  const { activeTab } = useTabs();
+
+  if (activeTab !== value) return null;
+
+  return <div className={`py-6 ${className}`}>{children}</div>;
+};
+
+// Add compound components to Tabs
+Tabs.List = TabsList;
+Tabs.Trigger = TabsTrigger;
+Tabs.Content = TabsContent;
