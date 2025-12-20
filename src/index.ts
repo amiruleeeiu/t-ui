@@ -35,7 +35,6 @@ export type { RadioProps } from "./components/Radio";
 export type { SelectOption, SelectProps } from "./components/Select";
 export type { SwitchProps } from "./components/Switch";
 export type { Column, TableProps } from "./components/Table";
-export type { Tab, TabsProps } from "./components/Tabs";
 export type { TextareaProps } from "./components/Textarea";
 export type { ToastProps } from "./components/Toast";
 export type { TooltipProps } from "./components/Tooltip";
